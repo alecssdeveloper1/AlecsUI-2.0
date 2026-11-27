@@ -3,6 +3,7 @@ name = "alecsui"
 version = "2.0.0a1"
 description = "AlecsUI 2.0 server management platform"
 requires-python = ">=3.11"
+license = "GPL-3.0-only"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
