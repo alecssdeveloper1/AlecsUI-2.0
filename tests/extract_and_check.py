@@ -34,6 +34,8 @@ def main() -> int:
         errors.append("2.0 staging guard missing")
     if "PANEL_LOCAL_HTTP" not in raw or "provider firewall; UFW is separate" not in raw:
         errors.append("post-install panel reachability diagnostics missing")
+    if "PANEL_PORT_OVERRIDE" not in raw:
+        errors.append("provider-specific panel port override missing")
     if re.search(r'subj "/CN=www\.google\.com"', raw):
         errors.append("P0: stunnel still generates CN=www.google.com")
     if "echo \"admin / $NEWPASS\" >" in raw:

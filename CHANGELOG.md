@@ -13,6 +13,7 @@ AlecsUI is maintained by Alecs. Upstream GPL-3.0 attribution is preserved in `NO
 
 ### Fixed
 - Added a local HTTPS panel self-test after installation and an explicit provider-firewall diagnostic.
+- Documented the `PANEL_PORT` override for providers that require a specific unused TCP port.
 
 ### Validation
 - Static installer checks pass locally.

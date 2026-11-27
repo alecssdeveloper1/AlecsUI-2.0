@@ -576,7 +576,16 @@ os_check
 install_lock
 manifest_init
 say "${CC}Preparing install…${C0}" "${CC}Pregătim instalarea…${C0}"
+PANEL_PORT_OVERRIDE=${PANEL_PORT:-}
 [ -f /etc/tunnel/config ] && . /etc/tunnel/config
+if [ -n "$PANEL_PORT_OVERRIDE" ]; then
+  if ! [[ "$PANEL_PORT_OVERRIDE" =~ ^[1-9][0-9]{0,4}$ ]] || (( PANEL_PORT_OVERRIDE > 65535 )); then
+    echo "PANEL_PORT must be a TCP port from 1 to 65535."
+    exit 1
+  fi
+  PANEL_PORT="$PANEL_PORT_OVERRIDE"
+fi
+unset PANEL_PORT_OVERRIDE
 [ -f "$CAPF" ] && . "$CAPF" 2>/dev/null || true
 if [ -z "${PANEL_PORT:-}" ]; then
   # Prefer Cloudflare HTTPS ports so domain + orange cloud can reach the panel

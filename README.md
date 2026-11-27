@@ -177,7 +177,7 @@
 | Root | obligatoriu | + chei SSH pentru root |
 
 **Limitări OpenVZ/LXC:** fără TUN → OpenVPN **NOT SUPPORTED**; fără modul WireGuard → WG **NOT SUPPORTED**; BBR poate lipsi. SSH / WS / V2Ray / Hysteria2 de obicei funcționează.
-**DOAR STAGING:** AlecsUI 2.0.0 nu este aprobata pentru productie pana la trecerea matricei VM.
+**DOAR STAGING:** AlecsUI 2.0.0 nu este aprobata pentru productie pana la trecerea matricei VM. Installerul poate deschide UFW, dar providerul trebuie sa permita si portul TCP ales.
 
 Rulează ca **root** pe un VPS dedicat (nu pe mașina ta de producție amestecată cu alte stack-uri critice fără backup):
 
@@ -189,7 +189,8 @@ Rulează ca **root** pe un VPS dedicat (nu pe mașina ta de producție amestecat
 # ALECSUI_2_0_STAGING=1 bash install.sh
 
 # Sau (dev / până există release):
-ALECSUI_2_0_STAGING=1 bash <(curl -fsSL https://raw.githubusercontent.com/alecssdeveloper1/AlecsUI-2.0/main/install.sh)
+# Set PANEL_PORT to a provider-allowed, unused TCP port (8443 is only an example).
+PANEL_PORT=8443 ALECSUI_2_0_STAGING=1 bash <(curl -fsSL https://raw.githubusercontent.com/alecssdeveloper1/AlecsUI-2.0/main/install.sh)
 ```
 
 La final primești **adresa panoului** și **login-ul**. Salvează-le imediat (nu rămân în fișier plaintext).
@@ -391,7 +392,7 @@ Dezinstalare, info panou, reset login (oprește și 2FA), schimbare porturi, res
 | Root | required | + SSH keys for root |
 
 **OpenVZ/LXC limits:** no TUN → OpenVPN **NOT SUPPORTED**; no WireGuard module → WG **NOT SUPPORTED**; BBR may be missing. SSH / WS / V2Ray / Hysteria2 usually still work.
-**STAGING ONLY:** AlecsUI 2.0.0 is not approved for production until the VM matrix passes.
+**STAGING ONLY:** AlecsUI 2.0.0 is not approved for production until the VM matrix passes. The installer can open UFW, but the provider firewall must allow the selected TCP port too.
 
 ```bash
 # Staging only after reviewing docs/RELEASE-CHECKLIST-2.0.0.md
@@ -401,7 +402,8 @@ Dezinstalare, info panou, reset login (oprește și 2FA), schimbare porturi, res
 # ALECSUI_2_0_STAGING=1 bash install.sh
 
 # Staging only (until the 2.0 VM checklist passes):
-ALECSUI_2_0_STAGING=1 bash <(curl -fsSL https://raw.githubusercontent.com/alecssdeveloper1/AlecsUI-2.0/main/install.sh)
+# Set PANEL_PORT to a provider-allowed, unused TCP port (8443 is only an example).
+PANEL_PORT=8443 ALECSUI_2_0_STAGING=1 bash <(curl -fsSL https://raw.githubusercontent.com/alecssdeveloper1/AlecsUI-2.0/main/install.sh)
 ```
 
 Save the panel URL and password immediately (not kept as plaintext on disk). Then run `menu`.
