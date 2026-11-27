@@ -1,17 +1,22 @@
-# AlecsUI 2.0 roadmap
+# AlecsUI 2.0 delivery roadmap
 
-- [x] Alpha 1: repository foundation and read-only service inventory.
-- [x] Alpha 2: configuration model, validation, and preliminary compatibility report.
-- [ ] Alpha 3: structured audit log and diagnostic report.
-- [ ] Alpha 4: authentication, sessions, RBAC, CSRF, rate limits.
-- [ ] Alpha 5: privileged daemon with typed allowlisted operations.
-- [ ] Alpha 6: backup/restore with integrity verification and restore tests.
-- [ ] Alpha 7: protocol adapters and user lifecycle.
-- [ ] Alpha 8: React + TypeScript dashboard.
-- [ ] Alpha 9: migration/upgrade engine with dry-run and rollback.
-- [ ] Beta: clean-VM matrix, security tests, documentation, release process.
+## Completed
 
-Production changes are out of scope until all migration and rollback acceptance tests pass.
+- Reused the AlecsUI 1.9.7 installer and panel as the feature baseline.
+- Updated installer version strings and repository/update URLs for AlecsUI 2.0.
+- Kept GPL-3.0 and upstream notices in `LICENSE` and `NOTICE`.
+- Added local static checks and CI for the shell installer and embedded Python panel.
 
-Alpha 2 compatibility scanning is intentionally preliminary. Obtain representative AlecsUI
-1.9.7 configuration samples and document their schema before expanding compatibility claims.
+## Required before production release
+
+- [ ] Run a clean install on Ubuntu 22.04 and Ubuntu 24.04 staging VMs.
+- [ ] Run a clean install on Debian 12 staging VM.
+- [ ] Upgrade from AlecsUI 1.9.7 with existing users, settings, certificates, and protocol state.
+- [ ] Confirm backup creation and restore on each supported upgrade path.
+- [ ] Run the health check and validate listener sockets for each installed protocol.
+- [ ] Verify an unrelated service on a conflicting port remains untouched.
+- [ ] Verify uninstall restores captured SSH/stunnel configuration and leaves foreign services intact.
+- [ ] Review security report, installer diffs, checksums, and release notes.
+- [ ] Publish a versioned release only after all required VM checks pass.
+
+Until these checks pass, AlecsUI 2.0 is a staging candidate. Do not install it on a production VPS.

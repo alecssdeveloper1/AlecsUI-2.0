@@ -1,45 +1,37 @@
-# Architecture - alpha foundation
+# AlecsUI 2.0 architecture
+
+## Runtime carried forward from 1.9.7
+
+The installation entry point is the root `install.sh`. It installs the shell menu, web panel,
+protocol services, and systemd units. The web panel and helper are embedded in the installer
+source and extracted during installation. The installer includes backup, upgrade, and
+manifest-based uninstall paths.
 
 ```text
-Browser (future React UI)
+Administrator shell
         |
-        | HTTPS + authenticated API (not implemented yet)
         v
-FastAPI application (read-only alpha)
-        | fixed allowlist, subprocess argument array
-        +--> systemd (read-only is-active queries)
-        +--> validated JSON configuration and read-only scanner
+install.sh / menu
+        |
+        +--> protocol services (SSH, Xray, OpenVPN, Hysteria2, WireGuard, DNS tunnel)
+        +--> AlecsUI panel (HTTP API + web UI)
+        +--> allowlisted privileged helper over a Unix socket
 ```
 
-AlecsUI 1.9.7 mixed UI, business logic, and privileged operating-system commands. The 2.0
-rebuild starts with a read-only service inventory and configuration tooling that does not
-change the host.
+The root `alecsui/` Python package is a separate read-only API prototype from the first alpha.
+The production installer does not install or start it. It remains outside the runtime path
+until a future migration integrates and tests it.
 
-Planned boundaries:
-- `api/`: HTTP routes and request/response contracts.
-- `services/`: business logic, no HTTP concerns.
-- `privileged/` (future): separate daemon, strict typed operations, Unix socket ACLs.
-- `auth/` (future): authentication, sessions, authorization, CSRF protection.
-- `audit/` (future): structured security events.
-- `migrations/` (future): explicit, reversible data/config migrations.
-- `frontend/` (future): React + TypeScript dashboard.
+## Safety boundaries
 
-Configuration API:
-- `POST /api/v1/config/validate` validates the strict 2.0 model and rejects unknown fields,
-  service keys, out-of-range ports, and unsupported schema versions.
-- `POST /api/v1/compatibility/scan` inspects submitted JSON without writing it or executing
-  commands. It recognizes only a narrow subset and requires review for unknown data.
+- The installer takes backups before upgrade and uninstall operations.
+- Service and file changes are intended to target AlecsUI-owned resources only.
+- The privileged helper exposes a fixed operation and service allowlist.
+- Foreign services and unknown files must remain untouched.
+- Production release requires the staging VM matrix in `docs/ROADMAP.md`.
 
-The legacy scanner has not been checked against representative 1.9.7 configuration files.
-It is a preliminary shape scanner, not a migration tool or proof of compatibility.
+## Legal and branding
 
-Inventory states:
-- `active`: systemd reports the unit active.
-- `inactive`: installed but stopped.
-- `failed`: systemd reports failure.
-- `not-installed`: systemd cannot find the unit.
-- `unsupported`: host has no systemctl.
-- `unknown`: query failed or returned an unrecognized state.
-
-Process state is not an end-to-end connectivity test. Later checks will separately verify
-listening sockets and protocol handshakes.
+AlecsUI and Alecs are the product and maintainer branding. The existing GPL-3.0 license and
+required upstream notices are retained in `LICENSE` and `NOTICE` because this runtime derives
+from the AlecsUI 1.x codebase.
