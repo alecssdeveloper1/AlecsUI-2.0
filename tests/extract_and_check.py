@@ -32,6 +32,8 @@ def main() -> int:
         errors.append("missing ALECSUI_VER=2.0.0")
     if "ALECSUI_2_0_STAGING" not in raw or "not approved for production" not in raw:
         errors.append("2.0 staging guard missing")
+    if "PANEL_LOCAL_HTTP" not in raw or "provider firewall; UFW is separate" not in raw:
+        errors.append("post-install panel reachability diagnostics missing")
     if re.search(r'subj "/CN=www\.google\.com"', raw):
         errors.append("P0: stunnel still generates CN=www.google.com")
     if "echo \"admin / $NEWPASS\" >" in raw:

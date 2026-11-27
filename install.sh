@@ -180,7 +180,7 @@ warn(){ msg "  ${CY}[!]${C0} $1" "  ${CY}[!]${C0} $2"; }
 errx(){ msg "  ${CR}[X]${C0} $1" "  ${CR}[X]${C0} $2"; }
 
 ui_finish(){
-  local ph="$1" r="$2"
+  local ph="$1" r="$2" panel_http="${3:-000}"
   echo
   echo -e "${CG}"
   cat <<'OK'
@@ -191,6 +191,15 @@ ui_finish(){
 OK
   echo -e "${C0}"
   msg "${CB}AlecsUI v${ALECSUI_VER} -- service status${C0}" "${CB}AlecsUI v${ALECSUI_VER} -- starea serviciilor${C0}"
+  if [ "$panel_http" = 000 ]; then
+    warn "Panel HTTPS self-test failed on localhost. Check: systemctl status tunnel-panel; journalctl -u tunnel-panel -n 50" \
+         "Testul HTTPS local al panoului a eșuat. Verifică: systemctl status tunnel-panel; journalctl -u tunnel-panel -n 50"
+  else
+    ok "Panel HTTPS self-test passed on localhost (HTTP $panel_http)." \
+       "Testul HTTPS local al panoului a trecut (HTTP $panel_http)."
+  fi
+  msg "If the URL still times out externally, allow inbound TCP $PANEL_PORT in your VPS provider firewall; UFW is separate." \
+      "Dacă URL-ul expiră din exterior, permite TCP $PANEL_PORT în firewall-ul providerului VPS; UFW este separat."
 }
 
 
@@ -6617,11 +6626,14 @@ fi
 sleep 6
 for i in $(seq 20); do systemctl is-active --quiet xray && break; sleep 1; done
 R=$(timeout 4 bash -c "exec 3<>/dev/tcp/127.0.0.1/$WS_PORT; printf 'GET / HTTP/1.1\r\nHost: x\r\n\r\n' >&3; head -c 12 <&3" 2>/dev/null || true)
+PANEL_LOCAL_HTTP=$(curl -k -sS --noproxy '*' --connect-timeout 3 --max-time 6 -o /dev/null -w '%{http_code}' \
+  "https://127.0.0.1:$PANEL_PORT/$WEB_PATH/" 2>/dev/null || true)
+PANEL_LOCAL_HTTP=${PANEL_LOCAL_HTTP:-000}
 PH=$(curl -4 -s --max-time 5 ifconfig.me || hostname -I | awk '{print $1}')
 PIP=$PH; PNAME=""
 if [ -f /etc/tunnel/cert/info ]; then NAME=; . /etc/tunnel/cert/info; [[ $NAME =~ [a-z] && $NAME != \** ]] && { PH=$NAME; PNAME=$NAME; }; fi
 spin_stop 1 "Services started" "Servicii pornite"
-ui_finish "$PH" "$R"
+ui_finish "$PH" "$R" "$PANEL_LOCAL_HTTP"
 for s in ssh alecsui-stunnel ws-ssh badudp xray fail2ban tunnel-panel alecsui-helper alecsui-ovpn@rx1194 alecsui-ovpn@rx110 squid alecsui-hy2 alecsui-wg alecsui-dns; do
   x=$(systemctl is-active $s 2>/dev/null || true); [ $s = ssh ] && [ "$x" != active ] && x=$(systemctl is-active sshd 2>/dev/null || true)
   if [ "$x" = active ]; then printf "  ${CG}●${C0} %-18s ${CG}%s${C0}\n" "$s" "$x"

@@ -10,6 +10,8 @@ bash -n install.sh
 echo "== required markers =="
 grep -q 'ALECSUI_VER=2.0.0' install.sh
 grep -q 'ALECSUI_2_0_STAGING' install.sh
+grep -q 'PANEL_LOCAL_HTTP' install.sh
+grep -q 'provider firewall; UFW is separate' install.sh
 grep -q 'ui_banner' install.sh
 grep -q 'ui_pick_lang' install.sh
 grep -q 'os_check' install.sh

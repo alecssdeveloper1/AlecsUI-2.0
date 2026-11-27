@@ -11,6 +11,9 @@ AlecsUI is maintained by Alecs. Upstream GPL-3.0 attribution is preserved in `NO
 - Updated installer, panel, checksum workflow, and update URLs for AlecsUI 2.0.
 - Kept the existing GPL-3.0 license and legal notices.
 
+### Fixed
+- Added a local HTTPS panel self-test after installation and an explicit provider-firewall diagnostic.
+
 ### Validation
 - Static installer checks pass locally.
 - This is a staging candidate until the 2.0 VM acceptance matrix passes; no stable release is approved yet.

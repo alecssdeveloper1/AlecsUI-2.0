@@ -53,6 +53,7 @@
 
 - Pastreaza functiile si fluxurile AlecsUI 1.9.7 in installerul shell si panoul existent.
 - Installerul si linkurile de actualizare sunt adaptate pentru repository-ul AlecsUI 2.0.
+- Dupa instalare, face un test HTTPS local si spune clar daca trebuie permis portul in firewall-ul providerului.
 - Ruleaza doar pe un VPS de staging pana cand matricea VM din [checklist](docs/RELEASE-CHECKLIST-2.0.0.md) este completa.
 
 <details>
@@ -319,6 +320,7 @@ Dezinstalare, info panou, reset login (oprește și 2FA), schimbare porturi, res
 
 - Carries forward the AlecsUI 1.9.7 features and workflows in the shell installer and existing panel.
 - Installer and update links now target the AlecsUI 2.0 repository.
+- After install, it tests HTTPS locally and points out when the provider firewall needs the panel port opened.
 - Run only on a staging VPS until the VM matrix in the [release checklist](docs/RELEASE-CHECKLIST-2.0.0.md) passes.
 
 <details>
