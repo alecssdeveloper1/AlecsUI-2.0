@@ -1,0 +1,13 @@
+[project]
+name = "alecsui"
+version = "2.0.0a1"
+description = "AlecsUI 2.0 server management platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
