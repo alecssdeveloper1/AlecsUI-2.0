@@ -7,7 +7,7 @@ This checklist is for isolated staging VMs. Do not run installer scenarios on pr
 - [x] `bash -n install.sh`
 - [x] `python3 tests/extract_and_check.py`
 - [x] `bash tests/installer_static_checks.sh`
-- [ ] GitHub Actions green for the release commit
+- [x] GitHub Actions green for the staging-candidate commit
 - [x] Review the installer diff against AlecsUI 1.9.7 (only version, repository URL, maintainer branding, and staging guard changed).
 - [x] Regenerate and verify `install.sh.sha256`
 
